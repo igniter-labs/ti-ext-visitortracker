@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Igniter\User\Models\User;
-use SamPoyigi\Testbench\TestCase;
+use IgniterLabs\VisitorTracker\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
 
