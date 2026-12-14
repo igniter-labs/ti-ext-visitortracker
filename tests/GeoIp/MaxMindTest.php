@@ -49,7 +49,7 @@ it('returns maxmind coordinates as strings', function(): void {
         'city' => ['names' => ['en' => 'London']],
         'country' => ['iso_code' => 'GB', 'names' => ['en' => 'United Kingdom']],
     ]);
-    (fn() => $this->record = $record)->call($reader);
+    (fn(): City => $this->record = $record)->call($reader);
 
     expect($reader->latitude())->toBe('51.5074')
         ->and($reader->longitude())->toBe('-0.1278')
