@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace IgniterLabs\VisitorTracker\Tests\GeoIp;
 
+use GeoIp2\Model\City;
+use IgniterLabs\VisitorTracker\GeoIp\MaxMind;
 use IgniterLabs\VisitorTracker\GeoIp\ReaderManager;
 use IgniterLabs\VisitorTracker\Models\Settings;
 
@@ -38,4 +40,19 @@ it('throws exception when missing account ID and license key', function(): void 
     $geoIp = $readerManager->retrieve('127.0.0.1');
 
     expect($geoIp->country())->toBeNull();
+});
+
+it('returns maxmind coordinates as strings', function(): void {
+    $reader = new MaxMind;
+    $record = new City([
+        'location' => ['latitude' => 51.5074, 'longitude' => -0.1278],
+        'city' => ['names' => ['en' => 'London']],
+        'country' => ['iso_code' => 'GB', 'names' => ['en' => 'United Kingdom']],
+    ]);
+    (fn() => $this->record = $record)->call($reader);
+
+    expect($reader->latitude())->toBe('51.5074')
+        ->and($reader->longitude())->toBe('-0.1278')
+        ->and($reader->city())->toBe('London')
+        ->and($reader->countryISOCode())->toBe('GB');
 });

@@ -42,6 +42,29 @@ it('retrieves ipstack data successfully when valid access key is provided', func
         ->and($ipstack->countryISOCode())->toBe('CN');
 });
 
+it('returns numeric ipstack coordinates as strings', function(): void {
+    Settings::set([
+        'geoip_reader_ipstack_access_key' => 'valid-access-key',
+    ]);
+
+    Http::fake([
+        'http://api.ipstack.com/192.168.0.1?access_key=valid-access-key' => Http::response([
+            'ip' => '192.168.0.1',
+            'latitude' => 12.34,
+            'longitude' => -56.78,
+            'zip' => 12345,
+        ]),
+    ]);
+
+    $readerManager = resolve(ReaderManager::class);
+    $readerManager->setDefaultDriver('ipstack');
+    $ipstack = $readerManager->retrieve('192.168.0.1');
+
+    expect($ipstack->latitude())->toBe('12.34')
+        ->and($ipstack->longitude())->toBe('-56.78')
+        ->and($ipstack->postalCode())->toBe('12345');
+});
+
 it('throws exception when access key is missing', function(): void {
     Settings::set([
         'geoip_reader_ipstack_access_key' => '',

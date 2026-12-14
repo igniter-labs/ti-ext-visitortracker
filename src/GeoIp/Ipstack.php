@@ -64,7 +64,7 @@ class Ipstack extends AbstractReader
      */
     public function latitude(): ?string
     {
-        return $this->record?->latitude;
+        return $this->toNullableString($this->record?->latitude);
     }
 
     /**
@@ -72,7 +72,7 @@ class Ipstack extends AbstractReader
      */
     public function longitude(): ?string
     {
-        return $this->record?->longitude;
+        return $this->toNullableString($this->record?->longitude);
     }
 
     /**
@@ -80,7 +80,7 @@ class Ipstack extends AbstractReader
      */
     public function region(): ?string
     {
-        return $this->record?->region_name;
+        return $this->toNullableString($this->record?->region_name);
     }
 
     /**
@@ -88,7 +88,7 @@ class Ipstack extends AbstractReader
      */
     public function regionISOCode(): ?string
     {
-        return $this->record?->region_code;
+        return $this->toNullableString($this->record?->region_code);
     }
 
     /**
@@ -96,7 +96,7 @@ class Ipstack extends AbstractReader
      */
     public function city(): ?string
     {
-        return $this->record?->city;
+        return $this->toNullableString($this->record?->city);
     }
 
     /**
@@ -104,7 +104,7 @@ class Ipstack extends AbstractReader
      */
     public function postalCode(): ?string
     {
-        return $this->record?->zip;
+        return $this->toNullableString($this->record?->zip);
     }
 
     /**
@@ -112,7 +112,7 @@ class Ipstack extends AbstractReader
      */
     public function country(): ?string
     {
-        return $this->record?->country_name;
+        return $this->toNullableString($this->record?->country_name);
     }
 
     /**
@@ -120,6 +120,6 @@ class Ipstack extends AbstractReader
      */
     public function countryISOCode(): ?string
     {
-        return $this->record?->country_code;
+        return $this->toNullableString($this->record?->country_code);
     }
 }
