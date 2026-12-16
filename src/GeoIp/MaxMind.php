@@ -41,7 +41,7 @@ class MaxMind extends AbstractReader
      */
     public function latitude(): ?string
     {
-        return $this->record?->location?->latitude;
+        return $this->toNullableString($this->record?->location?->latitude);
     }
 
     /**
@@ -49,7 +49,7 @@ class MaxMind extends AbstractReader
      */
     public function longitude(): ?string
     {
-        return $this->record?->location?->longitude;
+        return $this->toNullableString($this->record?->location?->longitude);
     }
 
     /**
@@ -57,7 +57,7 @@ class MaxMind extends AbstractReader
      */
     public function region(): ?string
     {
-        return $this->record?->mostSpecificSubdivision?->name;
+        return $this->toNullableString($this->record?->mostSpecificSubdivision?->name);
     }
 
     /**
@@ -65,7 +65,7 @@ class MaxMind extends AbstractReader
      */
     public function regionISOCode(): ?string
     {
-        return $this->record?->mostSpecificSubdivision?->isoCode;
+        return $this->toNullableString($this->record?->mostSpecificSubdivision?->isoCode);
     }
 
     /**
@@ -73,7 +73,7 @@ class MaxMind extends AbstractReader
      */
     public function city(): ?string
     {
-        return $this->record?->city?->name;
+        return $this->toNullableString($this->record?->city?->name);
     }
 
     /**
@@ -81,7 +81,7 @@ class MaxMind extends AbstractReader
      */
     public function postalCode(): ?string
     {
-        return $this->record?->postal?->code;
+        return $this->toNullableString($this->record?->postal?->code);
     }
 
     /**
@@ -89,7 +89,7 @@ class MaxMind extends AbstractReader
      */
     public function country(): ?string
     {
-        return $this->record?->country?->name;
+        return $this->toNullableString($this->record?->country?->name);
     }
 
     /**
@@ -97,6 +97,6 @@ class MaxMind extends AbstractReader
      */
     public function countryISOCode(): ?string
     {
-        return $this->record?->country?->isoCode;
+        return $this->toNullableString($this->record?->country?->isoCode);
     }
 }

@@ -55,4 +55,12 @@ abstract class AbstractReader
      * Returns country code from the geoip record.
      */
     abstract public function countryISOCode(): ?string;
+
+    /**
+     * Readers may return numbers (e.g. coordinates), cast them to the declared string type.
+     */
+    protected function toNullableString(mixed $value): ?string
+    {
+        return is_null($value) ? null : (string)$value;
+    }
 }
