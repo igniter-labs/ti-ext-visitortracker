@@ -9,6 +9,7 @@ use Igniter\Flame\Database\Factories\HasFactory;
 use Igniter\Flame\Database\Model;
 use Igniter\System\Facades\Country;
 use Igniter\User\Models\Customer;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Support\Collection;
@@ -17,20 +18,11 @@ use Jenssegers\Agent\Agent;
 /**
  * PageVisit Model Class.
  */
+#[Table(name: 'igniterlabs_visitortracker_tracker', key: 'activity_id')]
 class PageVisit extends Model
 {
     use HasFactory;
     use Prunable;
-
-    /**
-     * @var string The database table name
-     */
-    protected $table = 'igniterlabs_visitortracker_tracker';
-
-    /**
-     * @var string The database table primary key
-     */
-    protected $primaryKey = 'activity_id';
 
     public $timestamps = true;
 
@@ -39,10 +31,6 @@ class PageVisit extends Model
             'geoip' => [GeoIp::class],
             'customer' => [Customer::class, 'foreignKey' => 'customer_id'],
         ],
-    ];
-
-    protected $casts = [
-        'headers' => 'array',
     ];
 
     protected ?Agent $agentClass = null;
@@ -166,5 +154,12 @@ class PageVisit extends Model
         $pastMonths = Settings::get('archive_time_out', 1);
 
         return static::where('updated_at', '<=', now()->subMonths((int)$pastMonths));
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'headers' => 'array',
+        ];
     }
 }
