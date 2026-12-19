@@ -52,9 +52,9 @@ class Extension extends BaseExtension
             $app[ReaderManager::class],
         ));
 
-        if (!Igniter::runningInAdmin()) {
-            $this->app[Kernel::class]->pushMiddleware(TrackVisitor::class);
-        }
+        // Always added; the middleware skips admin requests itself, as long-running
+        // workers boot once, without knowing whether later requests are for the admin area.
+        $this->app[Kernel::class]->pushMiddleware(TrackVisitor::class);
     }
 
     #[Override]

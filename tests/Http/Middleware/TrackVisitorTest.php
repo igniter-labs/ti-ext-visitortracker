@@ -39,9 +39,5 @@ it('does not track admin pages', function(): void {
         ->get(route('igniter.admin.dashboard'))
         ->assertOk();
 
-    $pageVisitQuery = PageVisit::query()->where([
-        ['access_type', 'GET'],
-        ['request_uri', '/'],
-    ]);
-    expect($pageVisitQuery->exists())->toBeFalse();
+    expect(PageVisit::query()->exists())->toBeFalse();
 });
