@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace IgniterLabs\VisitorTracker\Tests;
 
+use Igniter\Flame\Support\Facades\Igniter;
 use IgniterLabs\VisitorTracker\Extension;
 use IgniterLabs\VisitorTracker\Http\Requests\SettingsRequest;
+use IgniterLabs\VisitorTracker\Models\PageVisit;
 use IgniterLabs\VisitorTracker\Models\Settings;
 
 beforeEach(function(): void {
@@ -26,4 +28,12 @@ it('registers permissions', function(): void {
 
     expect($permissions)->toHaveKey('IgniterLabs.VisitorTracker.ManageSettings')
         ->and($permissions['IgniterLabs.VisitorTracker.ManageSettings']['group'])->toBe('igniter::system.permissions.name');
+});
+
+it('prunes page visits when an archive timeout is set', function(): void {
+    Settings::set('archive_time_out', 2);
+
+    $this->extension->boot();
+
+    expect(Igniter::prunableModels())->toContain(PageVisit::class);
 });

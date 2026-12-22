@@ -5,13 +5,10 @@ declare(strict_types=1);
 namespace IgniterLabs\VisitorTracker\Models;
 
 use Igniter\Flame\Database\Model;
+use Illuminate\Database\Eloquent\Attributes\Table;
 
+#[Table(name: 'igniterlabs_visitortracker_geoip')]
 class GeoIp extends Model
 {
-    /**
-     * @var string The database table name
-     */
-    protected $table = 'igniterlabs_visitortracker_geoip';
-
     public $timestamps = true;
 }
