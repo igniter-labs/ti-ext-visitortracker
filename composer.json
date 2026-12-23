@@ -11,7 +11,7 @@
     "require": {
         "geoip2/geoip2": "~2.0",
         "jenssegers/agent": "~2.6",
-        "tastyigniter/core": "^v4.0"
+        "tastyigniter/core": "5.x-dev as 5.0"
     },
     "require-dev": {
         "laravel/pint": "^1.2",
