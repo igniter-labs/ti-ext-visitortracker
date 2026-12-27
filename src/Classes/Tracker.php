@@ -84,7 +84,7 @@ class Tracker
 
     protected function routeIsTrackable(): bool
     {
-        $excludeRoutes = array_filter($this->explodeString($this->config->get('exclude_routes') ?: ''));
+        $excludeRoutes = $this->excludedAddresses('exclude_routes');
         $route = $excludeRoutes !== [] ? $this->findRoute() : null;
         if (!$route instanceof Route) {
             return true;
@@ -110,7 +110,7 @@ class Tracker
     protected function pathIsTrackable(): bool
     {
         $currentPath = $this->request->path();
-        $excludePaths = $this->explodeString($this->config->get('exclude_paths') ?: '');
+        $excludePaths = $this->excludedAddresses('exclude_paths');
         $excludePaths = array_merge(self::EXCLUDE_PATHS, $excludePaths);
 
         return empty($currentPath)
@@ -247,6 +247,18 @@ class Tracker
     protected function explodeString(string $string): array
     {
         return array_map(trim(...), explode(',', str_replace("\n", ',', $string)));
+    }
+
+    /**
+     * The addresses listed in a setting, without slashes around them, as requests and routes
+     * give theirs. The home page is a single slash.
+     */
+    protected function excludedAddresses(string $setting): array
+    {
+        return array_map(
+            fn(string $address): string => trim($address, '/') ?: '/',
+            array_filter($this->explodeString($this->config->get($setting) ?: '')),
+        );
     }
 
     protected function matchesPattern($what, $patterns): bool
