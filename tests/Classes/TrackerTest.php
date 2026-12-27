@@ -137,7 +137,7 @@ it('does not track visitor when route is excluded', function(): void {
     ]);
     $request = Request::create(uri: '/test-uri');
     app()->instance('request', $request);
-    Route::shouldReceive('currentRouteName')->andReturn('test.route');
+    Route::get('test-uri', fn(): string => 'test')->name('test.route');
 
     resolve(Tracker::class)->boot();
 
