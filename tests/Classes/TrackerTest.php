@@ -129,6 +129,30 @@ it('does not track visitor when path is excluded', function(): void {
     ])->exists())->toBeFalse();
 });
 
+it('matches excluded addresses with or without slashes around them', function(string $setting, string $excluded, string $uri, bool $tracked): void {
+    Settings::set([
+        'status' => true,
+        'track_robots' => false,
+        $setting => $excluded,
+    ]);
+    $request = Request::create(uri: $uri);
+    app()->instance('request', $request);
+    Route::get('test-uri', fn(): string => 'test');
+
+    resolve(Tracker::class)->boot();
+
+    expect(PageVisit::query()->where('request_uri', $request->path())->exists())->toBe($tracked);
+})->with([
+    'path with a leading slash' => ['exclude_paths', "/other\r\n/test-uri", '/test-uri', false],
+    'path with a trailing slash' => ['exclude_paths', '/test-uri/', '/test-uri', false],
+    'path with a wildcard' => ['exclude_paths', '/test-*', '/test-uri', false],
+    'home page' => ['exclude_paths', '/', '/', false],
+    'home page only' => ['exclude_paths', '/', '/test-uri', true],
+    'empty line' => ['exclude_paths', "/other\n\n", '/', true],
+    'another path' => ['exclude_paths', '/test', '/test-uri', true],
+    'route with a leading slash' => ['exclude_routes', '/test-uri', '/test-uri', false],
+]);
+
 it('does not track visitor when route is excluded', function(): void {
     Settings::set([
         'status' => true,
