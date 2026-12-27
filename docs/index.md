@@ -24,7 +24,7 @@ From your TastyIgniter Admin, you can manage visitor tracking settings by naviga
 
 - **Tracker Status**: Toggle to enable or disable visitor tracking.
 - **Track Robots**: Enable or disable tracking of robots.
-- **Exclude routes:** Specify routes to exclude from tracking, such as `api/*`, `admin/*`, etc. Separate multiple routes with a new line.
+- **Exclude routes:** Specify routes to exclude from tracking, by address or name, such as `api/*` or `igniter.theme.*`. Separate multiple routes with a new line.
 - **Exclude paths:** Specify paths to exclude from tracking, such as `/login`, `/register`, etc. Separate multiple paths with a new line.
 - **Exclude IP Addresses:** Specify IP addresses to exclude from tracking. Separate multiple IP addresses with a comma.
 - **Online Timeout:** Set the timeout duration (in minutes) for online visitors. If a visitor is inactive for this duration, they will be considered offline.
