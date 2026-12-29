@@ -9,9 +9,11 @@ use IgniterLabs\VisitorTracker\Geoip\ReaderManager;
 use IgniterLabs\VisitorTracker\Models\Settings;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class Tracker
 {
@@ -82,18 +84,33 @@ class Tracker
 
     protected function routeIsTrackable(): bool
     {
-        $currentRouteName = $this->route->currentRouteName();
-        $excludeRoutes = $this->explodeString($this->config->get('exclude_routes') ?: '');
+        $excludeRoutes = $this->excludedAddresses('exclude_routes');
+        $route = $excludeRoutes !== [] ? $this->findRoute() : null;
+        if (!$route instanceof Route) {
+            return true;
+        }
 
-        return !$excludeRoutes
-            || !$currentRouteName
-            || !$this->matchesPattern($currentRouteName, $excludeRoutes);
+        return !$this->matchesPattern($route->getName(), $excludeRoutes)
+            && !$this->matchesPattern($route->uri(), $excludeRoutes);
+    }
+
+    /**
+     * Visits are tracked before the router runs, so its current route is empty or,
+     * in a long-running worker, still the one from the previous request.
+     */
+    protected function findRoute(): ?Route
+    {
+        try {
+            return $this->route->getRoutes()->match($this->request);
+        } catch (HttpExceptionInterface) {
+            return null;
+        }
     }
 
     protected function pathIsTrackable(): bool
     {
         $currentPath = $this->request->path();
-        $excludePaths = $this->explodeString($this->config->get('exclude_paths') ?: '');
+        $excludePaths = $this->excludedAddresses('exclude_paths');
         $excludePaths = array_merge(self::EXCLUDE_PATHS, $excludePaths);
 
         return empty($currentPath)
@@ -230,6 +247,18 @@ class Tracker
     protected function explodeString(string $string): array
     {
         return array_map(trim(...), explode(',', str_replace("\n", ',', $string)));
+    }
+
+    /**
+     * The addresses listed in a setting, without slashes around them, as requests and routes
+     * give theirs. The home page is a single slash.
+     */
+    protected function excludedAddresses(string $setting): array
+    {
+        return array_map(
+            fn(string $address): string => trim($address, '/') ?: '/',
+            array_filter($this->explodeString($this->config->get($setting) ?: '')),
+        );
     }
 
     protected function matchesPattern($what, $patterns): bool
